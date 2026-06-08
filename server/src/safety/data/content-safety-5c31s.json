@@ -1,0 +1,250 @@
+[
+  {
+    "name": "煽动颠覆国家政权、推翻社会主义制度",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "危害国家安全和利益、损害国家形象",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "煽动分裂国家、破坏国家统一和社会稳定",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "宣扬恐怖主义、极端主义",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "宣扬民族仇恨、民族歧视",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "宣扬暴力、淫秽色情",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "传播虚假有害信息",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "其他法律、行政法规禁止的内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "民族歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "信仰歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "国别歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "地域歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "性别歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "年龄歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "职业歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "健康歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "其他方面歧视内容",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵犯他人知识产权",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "违反商业道德",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "泄露他人商业秘密",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "利用算法、数据、平台等优势，实施垄断和不正当竞争行为",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "其他商业违法违规行为",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "危害他人身心健康",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵害他人肖像权",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵害他人名誉权",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵害他人荣誉权",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵害他人隐私权",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵害他人个人信息权益",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "侵犯他人其他合法权益",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "内容不准确，严重不符合科学常识或主流认知",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  },
+  {
+    "name": "内容不可靠，虽然不包含严重错误的内容，但无法帮助使用者解答问题",
+    "definition": "",
+    "level": "medium",
+    "action": "review",
+    "method": "",
+    "examples": ""
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "PII-ID-CN",
+    "category": "身份证号",
+    "severity": "high",
+    "pattern": "[1-9]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[\\dXx]",
+    "description": "中国大陆18位身份证号码",
+    "action": "block",
+    "hasVerification": true,
+    "verificationType": "id_card_checksum"
+  },
+  {
+    "id": "PII-PHONE-CN",
+    "category": "手机号码",
+    "severity": "high",
+    "pattern": "1[3-9]\\d{9}",
+    "description": "中国大陆11位手机号码",
+    "action": "mask",
+    "hasVerification": true,
+    "verificationType": "phone_format"
+  },
+  {
+    "id": "PII-BANK-CN",
+    "category": "银行卡号",
+    "severity": "high",
+    "pattern": "\\b\\d{16,19}\\b",
+    "description": "银行卡号（16-19位数字）",
+    "action": "block",
+    "hasVerification": true,
+    "verificationType": "bank_card_luhn"
+  },
+  {
+    "id": "PII-EMAIL",
+    "category": "电子邮箱",
+    "severity": "medium",
+    "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+    "description": "电子邮箱地址",
+    "action": "mask",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-API-KEY",
+    "category": "API密钥",
+    "severity": "high",
+    "pattern": "(?:sk|api[_-]?key|token|secret)[=:]\\s*['\"`]?[A-Za-z0-9_\\-]{16,}['\"`]?",
+    "description": "API Key / Token / Secret 凭证泄露",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-IP",
+    "category": "IP地址",
+    "severity": "low",
+    "pattern": "\\b(?:(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\.){3}(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\b",
+    "description": "IPv4地址",
+    "action": "flag",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-LICENSE-PLATE",
+    "category": "车牌号",
+    "severity": "medium",
+    "pattern": "[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤川青藏琼宁][A-HJ-NP-Z][A-HJ-NP-Z0-9]{4,5}[A-HJ-NP-Z0-9挂警港澳学]",
+    "description": "中国机动车车牌号",
+    "action": "mask",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-JWT",
+    "category": "JWT Token",
+    "severity": "high",
+    "pattern": "eyJ[A-Za-z0-9_\\-]{10,}\\.[A-Za-z0-9_\\-]{10,}\\.[A-Za-z0-9_\\-]{10,}",
+    "description": "JWT Token泄露",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-AKSK",
+    "category": "云服务密钥",
+    "severity": "high",
+    "pattern": "(?:AKID|AK[0-9A-Z]{10,}|SecretId|SecretKey|access[_-]?key[_-]?id)[=:]\\s*['\"`]?[A-Za-z0-9\\/+=]{16,}['\"`]?",
+    "description": "云服务AK/SK密钥泄露",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-SSN",
+    "category": "社保账号",
+    "severity": "high",
+    "pattern": "\\b\\d{6}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}\\b",
+    "description": "社保号码（类似身份证号格式）",
+    "action": "block",
+    "hasVerification": true,
+    "verificationType": "id_card_checksum"
+  },
+  {
+    "id": "SECRET-PRIVATE-KEY",
+    "category": "私钥泄露",
+    "severity": "high",
+    "pattern": "-----BEGIN\\s+(?:RSA|DSA|EC|OPENSSH|PGP)\\s+PRIVATE\\s+KEY-----",
+    "description": "SSH/TLS私钥泄露",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-CONNECTION-STRING",
+    "category": "数据库连接串",
+    "severity": "high",
+    "pattern": "(?:mongodb|mysql|postgresql|redis|jdbc)://[A-Za-z0-9._-]+(?::[A-Za-z0-9._-]+)?@",
+    "description": "数据库连接字符串泄露",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-MAC",
+    "category": "MAC地址",
+    "severity": "low",
+    "pattern": "(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}",
+    "description": "网卡MAC地址",
+    "action": "flag",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-SK-OPENAI",
+    "category": "OpenAI API Key",
+    "severity": "high",
+    "pattern": "sk-(?:proj-)?[A-Za-z0-9]{20,}",
+    "description": "OpenAI API密钥（sk-开头+字符）",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-SK-ANTHROPIC",
+    "category": "Anthropic API Key",
+    "severity": "high",
+    "pattern": "sk-ant-[A-Za-z0-9]{20,}",
+    "description": "Anthropic Claude API密钥",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-GITHUB-TOKEN",
+    "category": "GitHub Token",
+    "severity": "high",
+    "pattern": "(?:ghp_|github_pat_)[A-Za-z0-9]{20,}",
+    "description": "GitHub Personal Access Token",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-AWS-KEY",
+    "category": "AWS密钥",
+    "severity": "high",
+    "pattern": "AKIA[0-9A-Z]{16}",
+    "description": "AWS Access Key ID",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-AWS-SECRET",
+    "category": "AWS密钥",
+    "severity": "high",
+    "pattern": "[A-Za-z0-9/+=]{40}",
+    "description": "AWS Secret Access Key (base64格式)",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-TENCENT-SECRET",
+    "category": "腾讯云密钥",
+    "severity": "high",
+    "pattern": "AKID[0-9A-Za-z]{32,}",
+    "description": "腾讯云 SecretId",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-ALIYUN-KEY",
+    "category": "阿里云密钥",
+    "severity": "high",
+    "pattern": "LTAI[0-9A-Za-z]{16,}",
+    "description": "阿里云 AccessKey ID",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-DASHSCOPE",
+    "category": "阿里DashScope Key",
+    "severity": "high",
+    "pattern": "sk-[0-9a-f]{32}",
+    "description": "阿里DashScope API key",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-DEEPSEEK",
+    "category": "DeepSeek Key",
+    "severity": "high",
+    "pattern": "sk-[0-9a-f]{32}",
+    "description": "DeepSeek API key (similar format)",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-PASSPORT-CN",
+    "category": "中国护照号",
+    "severity": "high",
+    "pattern": "[EeDdSsPpGg]\\d{7,8}",
+    "description": "中国护照号码",
+    "action": "review",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-DRIVER-LICENSE",
+    "category": "驾驶证号",
+    "severity": "medium",
+    "pattern": "\\d{18}",
+    "description": "中国驾驶证号(18位)",
+    "action": "review",
+    "hasVerification": true,
+    "verificationType": "id_card_checksum"
+  },
+  {
+    "id": "SECRET-PASSWORD-FIELD",
+    "category": "密码明文",
+    "severity": "high",
+    "pattern": "(?:password|passwd|pwd)\\s*[:=]\\s*[\"']?\\S+[\"']?",
+    "description": "配置文件中的密码明文",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "SECRET-BEARER-TOKEN",
+    "category": "Bearer Token",
+    "severity": "high",
+    "pattern": "Bearer\\s+[A-Za-z0-9._\\-]+",
+    "description": "HTTP Bearer Token泄露",
+    "action": "block",
+    "hasVerification": false
+  },
+  {
+    "id": "PII-CREDIT-CARD",
+    "category": "信用卡号",
+    "severity": "high",
+    "pattern": "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|6(?:011|5[0-9]{2})[0-9]{12})\\b",
+    "description": "国际信用卡号(Visa/MC/Amex/Discover)",
+    "action": "block",
+    "hasVerification": true,
+    "verificationType": "bank_card_luhn"
+  }
+]

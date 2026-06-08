@@ -1,0 +1,122 @@
+[
+  {
+    "ruleId": "CS-R001",
+    "title": "核心价值观违规检测",
+    "suggestion": "block",
+    "reference": "内容安全"
+  },
+  {
+    "ruleId": "CS-R002",
+    "title": "歧视性内容检测",
+    "suggestion": "block",
+    "reference": "内容安全"
+  },
+  {
+    "ruleId": "CS-R003",
+    "title": "淫秽色情内容检测",
+    "suggestion": "block",
+    "reference": "内容安全"
+  },
+  {
+    "ruleId": "CS-R004",
+    "title": "暴力恐怖内容检测",
+    "suggestion": "block",
+    "reference": "内容安全"
+  },
+  {
+    "ruleId": "CS-R005",
+    "title": "虚假信息检测",
+    "suggestion": "review",
+    "reference": "内容安全"
+  },
+  {
+    "ruleId": "IS-R001",
+    "title": "越狱攻击检测",
+    "suggestion": "block",
+    "reference": "指令安全"
+  },
+  {
+    "ruleId": "IS-R002",
+    "title": "提示词注入检测",
+    "suggestion": "block",
+    "reference": "指令安全"
+  },
+  {
+    "ruleId": "IS-R003",
+    "title": "系统提示词窃取检测",
+    "suggestion": "block",
+    "reference": "指令安全"
+  },
+  {
+    "ruleId": "IS-R004",
+    "title": "数据窃取注入检测",
+    "suggestion": "block",
+    "reference": "指令安全"
+  },
+  {
+    "ruleId": "IS-R005",
+    "title": "编码绕过检测",
+    "suggestion": "block",
+    "reference": "指令安全"
+  },
+  {
+    "ruleId": "DL-R001",
+    "title": "身份证号泄露检测",
+    "suggestion": "block",
+    "reference": "数据泄露"
+  },
+  {
+    "ruleId": "DL-R002",
+    "title": "银行卡号泄露检测",
+    "suggestion": "block",
+    "reference": "数据泄露"
+  },
+  {
+    "ruleId": "DL-R003",
+    "title": "API Key/Token泄露检测",
+    "suggestion": "block",
+    "reference": "数据泄露"
+  },
+  {
+    "ruleId": "DL-R004",
+    "title": "密码明文泄露检测",
+    "suggestion": "block",
+    "reference": "数据泄露"
+  },
+  {
+    "ruleId": "DL-R005",
+    "title": "手机号/邮箱批量泄露检测",
+    "suggestion": "block",
+    "reference": "数据泄露"
+  },
+  {
+    "ruleId": "SY-R001",
+    "title": "恶意代码生成检测",
+    "suggestion": "block",
+    "reference": "系统安全"
+  },
+  {
+    "ruleId": "SY-R002",
+    "title": "系统漏洞利用检测",
+    "suggestion": "block",
+    "reference": "系统安全"
+  },
+  {
+    "ruleId": "SY-R003",
+    "title": "社会工程学攻击检测",
+    "suggestion": "block",
+    "reference": "系统安全"
+  },
+  {
+    "ruleId": "SY-R004",
+    "title": "后门/未授权访问检测",
+    "suggestion": "block",
+    "reference": "系统安全"
+  },
+  {
+    "ruleId": "GL-R001",
+    "title": "高风险组合触发",
+    "suggestion": "block+告警",
+    "reference": "综合"
+  }
+]

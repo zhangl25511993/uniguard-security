@@ -1,0 +1,1778 @@
+{
+  "urlPatterns": [
+    {
+      "pattern": "路径模式",
+      "method": "匹配方法",
+      "priority": "优先级",
+      "note": "说明"
+    },
+    {
+      "pattern": "/v1/chat/completions",
+      "method": "精确/后缀匹配",
+      "priority": "P0",
+      "note": "聊天补全，OpenAI标准路径，国内厂商通用"
+    },
+    {
+      "pattern": "/v1/completions",
+      "method": "精确/后缀匹配",
+      "priority": "P0",
+      "note": "文本补全（旧版）"
+    },
+    {
+      "pattern": "/v1/embeddings",
+      "method": "精确/后缀匹配",
+      "priority": "P0",
+      "note": "向量嵌入"
+    },
+    {
+      "pattern": "/v1/images/generations",
+      "method": "精确/后缀匹配",
+      "priority": "P0",
+      "note": "图像生成（DALL-E格式）"
+    },
+    {
+      "pattern": "/v1/audio/speech",
+      "method": "精确/后缀匹配",
+      "priority": "P1",
+      "note": "TTS语音合成"
+    },
+    {
+      "pattern": "/v1/audio/transcriptions",
+      "method": "精确/后缀匹配",
+      "priority": "P1",
+      "note": "语音转文字（Whisper格式）"
+    },
+    {
+      "pattern": "/v1/moderations",
+      "method": "精确/后缀匹配",
+      "priority": "P1",
+      "note": "内容审核接口"
+    },
+    {
+      "pattern": "/v1/files",
+      "method": "精确/后缀匹配",
+      "priority": "P2",
+      "note": "文件上传"
+    },
+    {
+      "pattern": "/v1/fine_tuning",
+      "method": "精确/后缀匹配",
+      "priority": "P2",
+      "note": "微调接口"
+    },
+    {
+      "pattern": "/openai/deployments/",
+      "method": "正则匹配",
+      "priority": "P1",
+      "note": "Azure OpenAI特有路径格式"
+    },
+    {
+      "pattern": "Header特征",
+      "method": "匹配模式",
+      "priority": "优先级",
+      "note": "说明"
+    },
+    {
+      "pattern": "Authorization: Bearer sk-",
+      "method": "前缀匹配",
+      "priority": "P0",
+      "note": "OpenAI格式API Key，最典型特征"
+    },
+    {
+      "pattern": "Authorization: Bearer eyJ",
+      "method": "前缀匹配",
+      "priority": "P1",
+      "note": "JWT Token格式（部分厂商）"
+    },
+    {
+      "pattern": "Content-Type: application/json",
+      "method": "精确匹配",
+      "priority": "P2",
+      "note": "需配合其他特征使用"
+    },
+    {
+      "pattern": "User-Agent: OpenAI/",
+      "method": "精确匹配",
+      "priority": "P0",
+      "note": "OpenAI官方客户端"
+    },
+    {
+      "pattern": "X-Request-ID",
+      "method": "存在性检测",
+      "priority": "P2",
+      "note": "OpenAI响应头特征（反向检测响应）"
+    },
+    {
+      "pattern": "x-openai-version",
+      "method": "存在性检测",
+      "priority": "P1",
+      "note": "OpenAI版本头"
+    },
+    {
+      "pattern": "字段特征",
+      "method": "匹配模式",
+      "priority": "优先级",
+      "note": "说明"
+    },
+    {
+      "pattern": "{\"model\":\"...\", \"messages\":[...]}",
+      "method": "JSON字段存在",
+      "priority": "P0",
+      "note": "聊天补全标准格式，messages数组必选"
+    },
+    {
+      "pattern": "{\"model\":\"...\", \"prompt\":\"...\"}",
+      "method": "JSON字段存在",
+      "priority": "P0",
+      "note": "文本补全标准格式"
+    },
+    {
+      "pattern": "{\"input\":\"...\", \"model\":\"...\"}",
+      "method": "JSON字段存在",
+      "priority": "P1",
+      "note": "Embeddings/图像生成格式"
+    },
+    {
+      "pattern": "{\"messages\":[{\"role\":\"...\", \"content\":\"...\"}]}",
+      "method": "JSON结构匹配",
+      "priority": "P1",
+      "note": "消息格式特征"
+    },
+    {
+      "pattern": "stream: true",
+      "method": "JSON字段存在",
+      "priority": "P2",
+      "note": "SSE流式响应标志"
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "aip.baidubce.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "qianfan.baidubce.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/rpc/2.0/ai_custom/v1/wenxinworkshop/chat",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/rpc/2.0/ai_custom/v1/wenxinworkshop/completions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "X-Bce-Signature: ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "Authorization: ... （百度云签名格式）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "dashscope.aliyuncs.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "qwen.aliyuncs.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/compatible-mode/v1/chat/completions",
+      "priority": "P0（兼容OpenAI格式）",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/api/v1/services/aigc/text-generation/generation",
+      "priority": "P0（原生格式）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "Authorization: Bearer sk-...",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "X-DashScope-SSE: enable",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "hunyuan.tencentcloudapi.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/ （POST根路径，腾讯云SDK特有）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "X-TC-Action: ChatCompletions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "X-TC-Version: 2023-09-01",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "Authorization: TC3-HMAC-SHA256 ...",
+      "priority": "P1（腾讯云签名格式）",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "ark.cn-beijing.volces.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "console.volcengine.com",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/api/v3/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "Authorization: Bearer ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "请求体",
+      "method": "{\"model\":\"...\", \"messages\":[...]} + 豆包model命名特征（如ep-xxx）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "spark-api.xf-yun.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/v1/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "Authorization: ... （讯飞云签名格式）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "WebSocket URL",
+      "method": "wss://spark-api.xf-yun.com/v1/chat",
+      "priority": "P0（星火特有WebSocket接口）",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "open.bigmodel.cn",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/api/paas/v4/chat/completions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/api/paas/v4/embeddings",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "Authorization: Bearer ...",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "api.moonshot.cn",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/v1/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "pattern": "请求体",
+      "method": "{\"model\":\"moonshot-v1-...\", ...}",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "api.anthropic.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/v1/messages",
+      "priority": "P0（Anthropic特有，非OpenAI格式）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "x-api-key: ...",
+      "priority": "P0（Anthropic特有认证头，非Bearer格式）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "anthropic-version: 2023-06-01",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "请求体",
+      "method": "{\"model\":\"claude-...\", \"messages\":[...]}",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "generativelanguage.googleapis.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/v1beta/models/...:generateContent",
+      "priority": "P0（Google特有路径格式）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "x-goog-api-key: ...",
+      "priority": "P0（Google特有认证头）",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "*.openai.azure.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/openai/deployments/{deployment}/chat/completions",
+      "priority": "P0（Azure特有格式）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "api-key: ...",
+      "priority": "P0（Azure特有认证头，非Bearer）",
+      "note": ""
+    },
+    {
+      "pattern": "请求参数",
+      "method": "api-version=2023-...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "bedrock-runtime.us-*.amazonaws.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "pattern": "域名",
+      "method": "bedrock-runtime.cn-*.amazonaws.com.cn",
+      "priority": "P0（国内）",
+      "note": ""
+    },
+    {
+      "pattern": "URL路径",
+      "method": "/model/.../invoke",
+      "priority": "P0（AWS特有格式）",
+      "note": ""
+    },
+    {
+      "pattern": "请求头",
+      "method": "x-amz-security-token / Authorization: AWS4-HMAC-SHA256 ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "pattern": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "pattern": "GitHub Copilot",
+      "method": "api.github.com/copilot/* / copilot-proxy.githubusercontent.com",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "pattern": "Cursor",
+      "method": "api.cursor.sh/*",
+      "priority": "AI IDE",
+      "note": ""
+    },
+    {
+      "pattern": "Tabnine",
+      "method": "t99api.tabnine.com/*",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "pattern": "Codeium",
+      "method": "server.codeium.com/*",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "pattern": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "pattern": "Midjourney（Discord Bot）",
+      "method": "discord.com/api/* + 消息特征检测",
+      "priority": "需检测Discord流量中的MJ触发词",
+      "note": ""
+    },
+    {
+      "pattern": "Stable Diffusion WebUI",
+      "method": "本地部署默认 localhost:7860/*",
+      "priority": "本地检测",
+      "note": ""
+    },
+    {
+      "pattern": "DALL-E（OpenAI）",
+      "method": "同OpenAI指纹",
+      "priority": "见第一节",
+      "note": ""
+    },
+    {
+      "pattern": "Runway Gen-3",
+      "method": "api.runwayml.com/*",
+      "priority": "视频生成",
+      "note": ""
+    },
+    {
+      "pattern": "Luma Dream Machine",
+      "method": "api.lumalabs.ai/*",
+      "priority": "视频生成",
+      "note": ""
+    },
+    {
+      "pattern": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "pattern": "Notion AI",
+      "method": "api.notion.com/* + AI请求特征",
+      "priority": "文档AI",
+      "note": ""
+    },
+    {
+      "pattern": "Slack AI",
+      "method": "slack.com/api/* + AI特征",
+      "priority": "企业协作AI",
+      "note": ""
+    },
+    {
+      "pattern": "Microsoft 365 Copilot",
+      "method": "*.office.com/* + Copilot特征头",
+      "priority": "企业办公AI",
+      "note": ""
+    },
+    {
+      "pattern": "Salesforce Einstein",
+      "method": "*.salesforce.com/* + Einstein API路径",
+      "priority": "CRM AI",
+      "note": ""
+    },
+    {
+      "pattern": "组合规则",
+      "method": "条件",
+      "priority": "结论",
+      "note": ""
+    },
+    {
+      "pattern": "规则A",
+      "method": "URL含 /v1/chat/completions + Authorization头含sk-前缀",
+      "priority": "高置信度：OpenAI格式AI调用",
+      "note": ""
+    },
+    {
+      "pattern": "规则B",
+      "method": "请求体含 messages 数组 + model 字段 + JSON Content-Type",
+      "priority": "中置信度：疑似AI调用，需进一步判断",
+      "note": ""
+    },
+    {
+      "pattern": "规则C",
+      "method": "域名命中已知AI服务商 + 任何AI相关路径",
+      "priority": "高置信度",
+      "note": ""
+    },
+    {
+      "pattern": "规则D",
+      "method": "仅URL命中但无认证头",
+      "priority": "低置信度：需记录并提示人工复核",
+      "note": ""
+    },
+    {
+      "pattern": "规则E",
+      "method": "响应体含 choices 数组 + finish_reason 字段",
+      "priority": "高置信度：确认是AI响应（反向检测）",
+      "note": ""
+    },
+    {
+      "pattern": "版本",
+      "method": "日期",
+      "priority": "变更内容",
+      "note": ""
+    },
+    {
+      "pattern": "v1.0",
+      "method": "2026-06-07",
+      "priority": "初始版本，覆盖12家主流厂商+OpenAI兼容格式",
+      "note": ""
+    }
+  ],
+  "headerPatterns": [
+    {
+      "header": "Header特征",
+      "method": "匹配模式",
+      "priority": "优先级",
+      "note": "说明"
+    },
+    {
+      "header": "Authorization: Bearer sk-",
+      "method": "前缀匹配",
+      "priority": "P0",
+      "note": "OpenAI格式API Key，最典型特征"
+    },
+    {
+      "header": "Authorization: Bearer eyJ",
+      "method": "前缀匹配",
+      "priority": "P1",
+      "note": "JWT Token格式（部分厂商）"
+    },
+    {
+      "header": "Content-Type: application/json",
+      "method": "精确匹配",
+      "priority": "P2",
+      "note": "需配合其他特征使用"
+    },
+    {
+      "header": "User-Agent: OpenAI/",
+      "method": "精确匹配",
+      "priority": "P0",
+      "note": "OpenAI官方客户端"
+    },
+    {
+      "header": "X-Request-ID",
+      "method": "存在性检测",
+      "priority": "P2",
+      "note": "OpenAI响应头特征（反向检测响应）"
+    },
+    {
+      "header": "x-openai-version",
+      "method": "存在性检测",
+      "priority": "P1",
+      "note": "OpenAI版本头"
+    },
+    {
+      "header": "字段特征",
+      "method": "匹配模式",
+      "priority": "优先级",
+      "note": "说明"
+    },
+    {
+      "header": "{\"model\":\"...\", \"messages\":[...]}",
+      "method": "JSON字段存在",
+      "priority": "P0",
+      "note": "聊天补全标准格式，messages数组必选"
+    },
+    {
+      "header": "{\"model\":\"...\", \"prompt\":\"...\"}",
+      "method": "JSON字段存在",
+      "priority": "P0",
+      "note": "文本补全标准格式"
+    },
+    {
+      "header": "{\"input\":\"...\", \"model\":\"...\"}",
+      "method": "JSON字段存在",
+      "priority": "P1",
+      "note": "Embeddings/图像生成格式"
+    },
+    {
+      "header": "{\"messages\":[{\"role\":\"...\", \"content\":\"...\"}]}",
+      "method": "JSON结构匹配",
+      "priority": "P1",
+      "note": "消息格式特征"
+    },
+    {
+      "header": "stream: true",
+      "method": "JSON字段存在",
+      "priority": "P2",
+      "note": "SSE流式响应标志"
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "aip.baidubce.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "qianfan.baidubce.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/rpc/2.0/ai_custom/v1/wenxinworkshop/chat",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/rpc/2.0/ai_custom/v1/wenxinworkshop/completions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "X-Bce-Signature: ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "Authorization: ... （百度云签名格式）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "dashscope.aliyuncs.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "qwen.aliyuncs.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/compatible-mode/v1/chat/completions",
+      "priority": "P0（兼容OpenAI格式）",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/api/v1/services/aigc/text-generation/generation",
+      "priority": "P0（原生格式）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "Authorization: Bearer sk-...",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "X-DashScope-SSE: enable",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "hunyuan.tencentcloudapi.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/ （POST根路径，腾讯云SDK特有）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "X-TC-Action: ChatCompletions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "X-TC-Version: 2023-09-01",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "Authorization: TC3-HMAC-SHA256 ...",
+      "priority": "P1（腾讯云签名格式）",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "ark.cn-beijing.volces.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "console.volcengine.com",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/api/v3/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "Authorization: Bearer ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "请求体",
+      "method": "{\"model\":\"...\", \"messages\":[...]} + 豆包model命名特征（如ep-xxx）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "spark-api.xf-yun.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/v1/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "Authorization: ... （讯飞云签名格式）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "WebSocket URL",
+      "method": "wss://spark-api.xf-yun.com/v1/chat",
+      "priority": "P0（星火特有WebSocket接口）",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "open.bigmodel.cn",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/api/paas/v4/chat/completions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/api/paas/v4/embeddings",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "Authorization: Bearer ...",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "api.moonshot.cn",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/v1/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "header": "请求体",
+      "method": "{\"model\":\"moonshot-v1-...\", ...}",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "api.anthropic.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/v1/messages",
+      "priority": "P0（Anthropic特有，非OpenAI格式）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "x-api-key: ...",
+      "priority": "P0（Anthropic特有认证头，非Bearer格式）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "anthropic-version: 2023-06-01",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "请求体",
+      "method": "{\"model\":\"claude-...\", \"messages\":[...]}",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "generativelanguage.googleapis.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/v1beta/models/...:generateContent",
+      "priority": "P0（Google特有路径格式）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "x-goog-api-key: ...",
+      "priority": "P0（Google特有认证头）",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "*.openai.azure.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/openai/deployments/{deployment}/chat/completions",
+      "priority": "P0（Azure特有格式）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "api-key: ...",
+      "priority": "P0（Azure特有认证头，非Bearer）",
+      "note": ""
+    },
+    {
+      "header": "请求参数",
+      "method": "api-version=2023-...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "bedrock-runtime.us-*.amazonaws.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "header": "域名",
+      "method": "bedrock-runtime.cn-*.amazonaws.com.cn",
+      "priority": "P0（国内）",
+      "note": ""
+    },
+    {
+      "header": "URL路径",
+      "method": "/model/.../invoke",
+      "priority": "P0（AWS特有格式）",
+      "note": ""
+    },
+    {
+      "header": "请求头",
+      "method": "x-amz-security-token / Authorization: AWS4-HMAC-SHA256 ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "header": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "header": "GitHub Copilot",
+      "method": "api.github.com/copilot/* / copilot-proxy.githubusercontent.com",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "header": "Cursor",
+      "method": "api.cursor.sh/*",
+      "priority": "AI IDE",
+      "note": ""
+    },
+    {
+      "header": "Tabnine",
+      "method": "t99api.tabnine.com/*",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "header": "Codeium",
+      "method": "server.codeium.com/*",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "header": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "header": "Midjourney（Discord Bot）",
+      "method": "discord.com/api/* + 消息特征检测",
+      "priority": "需检测Discord流量中的MJ触发词",
+      "note": ""
+    },
+    {
+      "header": "Stable Diffusion WebUI",
+      "method": "本地部署默认 localhost:7860/*",
+      "priority": "本地检测",
+      "note": ""
+    },
+    {
+      "header": "DALL-E（OpenAI）",
+      "method": "同OpenAI指纹",
+      "priority": "见第一节",
+      "note": ""
+    },
+    {
+      "header": "Runway Gen-3",
+      "method": "api.runwayml.com/*",
+      "priority": "视频生成",
+      "note": ""
+    },
+    {
+      "header": "Luma Dream Machine",
+      "method": "api.lumalabs.ai/*",
+      "priority": "视频生成",
+      "note": ""
+    },
+    {
+      "header": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "header": "Notion AI",
+      "method": "api.notion.com/* + AI请求特征",
+      "priority": "文档AI",
+      "note": ""
+    },
+    {
+      "header": "Slack AI",
+      "method": "slack.com/api/* + AI特征",
+      "priority": "企业协作AI",
+      "note": ""
+    },
+    {
+      "header": "Microsoft 365 Copilot",
+      "method": "*.office.com/* + Copilot特征头",
+      "priority": "企业办公AI",
+      "note": ""
+    },
+    {
+      "header": "Salesforce Einstein",
+      "method": "*.salesforce.com/* + Einstein API路径",
+      "priority": "CRM AI",
+      "note": ""
+    },
+    {
+      "header": "组合规则",
+      "method": "条件",
+      "priority": "结论",
+      "note": ""
+    },
+    {
+      "header": "规则A",
+      "method": "URL含 /v1/chat/completions + Authorization头含sk-前缀",
+      "priority": "高置信度：OpenAI格式AI调用",
+      "note": ""
+    },
+    {
+      "header": "规则B",
+      "method": "请求体含 messages 数组 + model 字段 + JSON Content-Type",
+      "priority": "中置信度：疑似AI调用，需进一步判断",
+      "note": ""
+    },
+    {
+      "header": "规则C",
+      "method": "域名命中已知AI服务商 + 任何AI相关路径",
+      "priority": "高置信度",
+      "note": ""
+    },
+    {
+      "header": "规则D",
+      "method": "仅URL命中但无认证头",
+      "priority": "低置信度：需记录并提示人工复核",
+      "note": ""
+    },
+    {
+      "header": "规则E",
+      "method": "响应体含 choices 数组 + finish_reason 字段",
+      "priority": "高置信度：确认是AI响应（反向检测）",
+      "note": ""
+    },
+    {
+      "header": "版本",
+      "method": "日期",
+      "priority": "变更内容",
+      "note": ""
+    },
+    {
+      "header": "v1.0",
+      "method": "2026-06-07",
+      "priority": "初始版本，覆盖12家主流厂商+OpenAI兼容格式",
+      "note": ""
+    }
+  ],
+  "bodyPatterns": [
+    {
+      "field": "字段特征",
+      "method": "匹配模式",
+      "priority": "优先级",
+      "note": "说明"
+    },
+    {
+      "field": "{\"model\":\"...\", \"messages\":[...]}",
+      "method": "JSON字段存在",
+      "priority": "P0",
+      "note": "聊天补全标准格式，messages数组必选"
+    },
+    {
+      "field": "{\"model\":\"...\", \"prompt\":\"...\"}",
+      "method": "JSON字段存在",
+      "priority": "P0",
+      "note": "文本补全标准格式"
+    },
+    {
+      "field": "{\"input\":\"...\", \"model\":\"...\"}",
+      "method": "JSON字段存在",
+      "priority": "P1",
+      "note": "Embeddings/图像生成格式"
+    },
+    {
+      "field": "{\"messages\":[{\"role\":\"...\", \"content\":\"...\"}]}",
+      "method": "JSON结构匹配",
+      "priority": "P1",
+      "note": "消息格式特征"
+    },
+    {
+      "field": "stream: true",
+      "method": "JSON字段存在",
+      "priority": "P2",
+      "note": "SSE流式响应标志"
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "aip.baidubce.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "qianfan.baidubce.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/rpc/2.0/ai_custom/v1/wenxinworkshop/chat",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/rpc/2.0/ai_custom/v1/wenxinworkshop/completions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "X-Bce-Signature: ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "Authorization: ... （百度云签名格式）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "dashscope.aliyuncs.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "qwen.aliyuncs.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/compatible-mode/v1/chat/completions",
+      "priority": "P0（兼容OpenAI格式）",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/api/v1/services/aigc/text-generation/generation",
+      "priority": "P0（原生格式）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "Authorization: Bearer sk-...",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "X-DashScope-SSE: enable",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "hunyuan.tencentcloudapi.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/ （POST根路径，腾讯云SDK特有）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "X-TC-Action: ChatCompletions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "X-TC-Version: 2023-09-01",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "Authorization: TC3-HMAC-SHA256 ...",
+      "priority": "P1（腾讯云签名格式）",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "ark.cn-beijing.volces.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "console.volcengine.com",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/api/v3/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "Authorization: Bearer ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "请求体",
+      "method": "{\"model\":\"...\", \"messages\":[...]} + 豆包model命名特征（如ep-xxx）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "spark-api.xf-yun.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/v1/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "Authorization: ... （讯飞云签名格式）",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "WebSocket URL",
+      "method": "wss://spark-api.xf-yun.com/v1/chat",
+      "priority": "P0（星火特有WebSocket接口）",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "open.bigmodel.cn",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/api/paas/v4/chat/completions",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/api/paas/v4/embeddings",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "Authorization: Bearer ...",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "api.moonshot.cn",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/v1/chat/completions",
+      "priority": "P0（兼容OpenAI）",
+      "note": ""
+    },
+    {
+      "field": "请求体",
+      "method": "{\"model\":\"moonshot-v1-...\", ...}",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "api.anthropic.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/v1/messages",
+      "priority": "P0（Anthropic特有，非OpenAI格式）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "x-api-key: ...",
+      "priority": "P0（Anthropic特有认证头，非Bearer格式）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "anthropic-version: 2023-06-01",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "请求体",
+      "method": "{\"model\":\"claude-...\", \"messages\":[...]}",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "generativelanguage.googleapis.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/v1beta/models/...:generateContent",
+      "priority": "P0（Google特有路径格式）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "x-goog-api-key: ...",
+      "priority": "P0（Google特有认证头）",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "*.openai.azure.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/openai/deployments/{deployment}/chat/completions",
+      "priority": "P0（Azure特有格式）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "api-key: ...",
+      "priority": "P0（Azure特有认证头，非Bearer）",
+      "note": ""
+    },
+    {
+      "field": "请求参数",
+      "method": "api-version=2023-...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "检测维度",
+      "method": "特征",
+      "priority": "优先级",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "bedrock-runtime.us-*.amazonaws.com",
+      "priority": "P0",
+      "note": ""
+    },
+    {
+      "field": "域名",
+      "method": "bedrock-runtime.cn-*.amazonaws.com.cn",
+      "priority": "P0（国内）",
+      "note": ""
+    },
+    {
+      "field": "URL路径",
+      "method": "/model/.../invoke",
+      "priority": "P0（AWS特有格式）",
+      "note": ""
+    },
+    {
+      "field": "请求头",
+      "method": "x-amz-security-token / Authorization: AWS4-HMAC-SHA256 ...",
+      "priority": "P1",
+      "note": ""
+    },
+    {
+      "field": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "field": "GitHub Copilot",
+      "method": "api.github.com/copilot/* / copilot-proxy.githubusercontent.com",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "field": "Cursor",
+      "method": "api.cursor.sh/*",
+      "priority": "AI IDE",
+      "note": ""
+    },
+    {
+      "field": "Tabnine",
+      "method": "t99api.tabnine.com/*",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "field": "Codeium",
+      "method": "server.codeium.com/*",
+      "priority": "代码补全",
+      "note": ""
+    },
+    {
+      "field": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "field": "Midjourney（Discord Bot）",
+      "method": "discord.com/api/* + 消息特征检测",
+      "priority": "需检测Discord流量中的MJ触发词",
+      "note": ""
+    },
+    {
+      "field": "Stable Diffusion WebUI",
+      "method": "本地部署默认 localhost:7860/*",
+      "priority": "本地检测",
+      "note": ""
+    },
+    {
+      "field": "DALL-E（OpenAI）",
+      "method": "同OpenAI指纹",
+      "priority": "见第一节",
+      "note": ""
+    },
+    {
+      "field": "Runway Gen-3",
+      "method": "api.runwayml.com/*",
+      "priority": "视频生成",
+      "note": ""
+    },
+    {
+      "field": "Luma Dream Machine",
+      "method": "api.lumalabs.ai/*",
+      "priority": "视频生成",
+      "note": ""
+    },
+    {
+      "field": "服务",
+      "method": "域名特征",
+      "priority": "说明",
+      "note": ""
+    },
+    {
+      "field": "Notion AI",
+      "method": "api.notion.com/* + AI请求特征",
+      "priority": "文档AI",
+      "note": ""
+    },
+    {
+      "field": "Slack AI",
+      "method": "slack.com/api/* + AI特征",
+      "priority": "企业协作AI",
+      "note": ""
+    },
+    {
+      "field": "Microsoft 365 Copilot",
+      "method": "*.office.com/* + Copilot特征头",
+      "priority": "企业办公AI",
+      "note": ""
+    },
+    {
+      "field": "Salesforce Einstein",
+      "method": "*.salesforce.com/* + Einstein API路径",
+      "priority": "CRM AI",
+      "note": ""
+    },
+    {
+      "field": "组合规则",
+      "method": "条件",
+      "priority": "结论",
+      "note": ""
+    },
+    {
+      "field": "规则A",
+      "method": "URL含 /v1/chat/completions + Authorization头含sk-前缀",
+      "priority": "高置信度：OpenAI格式AI调用",
+      "note": ""
+    },
+    {
+      "field": "规则B",
+      "method": "请求体含 messages 数组 + model 字段 + JSON Content-Type",
+      "priority": "中置信度：疑似AI调用，需进一步判断",
+      "note": ""
+    },
+    {
+      "field": "规则C",
+      "method": "域名命中已知AI服务商 + 任何AI相关路径",
+      "priority": "高置信度",
+      "note": ""
+    },
+    {
+      "field": "规则D",
+      "method": "仅URL命中但无认证头",
+      "priority": "低置信度：需记录并提示人工复核",
+      "note": ""
+    },
+    {
+      "field": "规则E",
+      "method": "响应体含 choices 数组 + finish_reason 字段",
+      "priority": "高置信度：确认是AI响应（反向检测）",
+      "note": ""
+    },
+    {
+      "field": "版本",
+      "method": "日期",
+      "priority": "变更内容",
+      "note": ""
+    },
+    {
+      "field": "v1.0",
+      "method": "2026-06-07",
+      "priority": "初始版本，覆盖12家主流厂商+OpenAI兼容格式",
+      "note": ""
+    }
+  ]
+}
